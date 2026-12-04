@@ -447,4 +447,76 @@ console.log(JSON.stringify(biodata));
 }
 });
 });
+
+router.put('/update', (req, res) => {
+  let userdata=req.body;
+  console.log(JSON.stringify(userdata));
+// process.exit(0);
+  let patientnumber=userdata.patientnumber;
+  let patientname=userdata.name;
+  let residence=userdata.residence;
+  let phone=userdata.phone;
+  let dateofbirth=userdata.dateofbirth;
+  let gender=userdata.gender;
+  let kinname=userdata.namekin;
+  let kincontact=userdata.phonekin;
+  let relationship=userdata.relationshiptopatient;
+  let blood=userdata.bloodgroup;
+  let patienttype=userdata.patienttype;
+  let selectedservice=userdata.selectedservice;
+  let servicetype=userdata.servicetype;
+  let complaint=userdata.complaint;
+  let complaintdetails=userdata.complaintdetails;
+  let pasthistory=userdata.pasthistory;
+  let pasthistorydetails=userdata.pasthistorydetails;
+  let presenthistory=userdata.presenthistory;
+  let socioeconomic=userdata.socioeconomic;
+  let diagnosis=userdata.diagnosis;
+  let diagnosisdetails=userdata.diagnosisdetails;
+  let treatment=userdata.treatment;
+  let paymentstatus=userdata.paymentstatus;
+  let amount=userdata.amount;
+  let method=userdata.method;
+  let code=userdata.code;
+  let vitals=userdata.vitals;
+  let investigations=userdata.investigations;  
+  let followup=userdata.followup;  
+  let date=new Date();
+  let day=date.getDay();
+  let month=date.getMonth()+1;
+  let dayofmonth=date.getDate();
+  console.log("my month");
+  let year=date.getFullYear();
+  let registration=dayofmonth+"/"+month+"/"+year;
+  console.log("full date "+registration);
+  console.log("year"+year);
+  let counter=0;
+  let qry = 'UPDATE patients SET name=?,residence=?,phone=?,dateofbirth=?,gender=?,namekin=?,phonekin=?,relationshiptopatient=?,bloodgroup=?,patienttype=?,selectedservice=?,servicetype=?,complaint=?,complaintdetails=?,pasthistory=?,pasthistorydetails=?,presenthistory=?,socioeconomic=?,vitals=?,diagnosis=?,diagnosisdetails=?,investigations=?,treatment=?,paymentstatus=?,amount=?,method=?,code=?,day=?,month=?,year=?,dateofregistration=?,followup=? WHERE patientnumber=?';
+  db.query(qry,[patientname,residence,phone,dateofbirth,gender,kinname,kincontact,relationship,blood,patienttype,selectedservice,servicetype,complaint,complaintdetails,pasthistory,pasthistorydetails,presenthistory,socioeconomic,JSON.stringify(vitals),diagnosis,diagnosisdetails,JSON.stringify(investigations),treatment,paymentstatus,amount,method,code,day,month,year,registration,followup,patientnumber], async (err, results) => {
+    if(err)
+    {
+      counter++;
+      console.log(err);
+    }else
+    {
+      console.log("successfully edited");
+      res.status(200).json({Message:1,name:patientname,patientnumber:patientnumber,dateofbirth:dateofbirth,phone:phone,residence:residence,dateofregistration:registration});
+      }
+  });
+    });
+
+router.delete('/delete/:id', (req, res) => {
+  let id=req.params.id;
+  let qry = 'DELETE FROM patients WHERE id=?';
+  db.query(qry,[id], async (err, results) => {
+    if(err)
+    {
+      console.log(err);
+    }else
+    {
+      console.log("successfully deleted a patient");
+      res.status(200).json({Message:1,message:'Successfully deleted a patient'});
+      }
+  });
+    });
 module.exports = router;

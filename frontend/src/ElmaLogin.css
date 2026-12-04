@@ -1,0 +1,571 @@
+/* ==========================================================================
+   ElmaLogin.css
+   Responsive styles for the ELMA Healthcare login / signup page.
+   Breakpoints: 1024px (tablet landscape), 768px (tablet portrait / stacked),
+                480px (phones), 360px (small phones)
+   ========================================================================== */
+
+:root {
+  --elma-teal: #0d9488;
+  --elma-teal-dark: #0f766e;
+  --elma-gray-50: #f9fafb;
+  --elma-gray-100: #f3f4f6;
+  --elma-gray-200: #e5e7eb;
+  --elma-gray-400: #9ca3af;
+  --elma-gray-500: #6b7280;
+  --elma-gray-700: #374151;
+  --elma-gray-900: #111827;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page container ---------- */
+.elma-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: linear-gradient(135deg, var(--elma-teal) 0%, var(--elma-teal-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Card ---------- */
+.elma-card {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 1100px;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---------- Left side (branding) ---------- */
+.elma-left {
+  background: linear-gradient(135deg, var(--elma-teal) 0%, var(--elma-teal-dark) 100%);
+  color: #fff;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.elma-logo-section {
+  margin-bottom: 48px;
+}
+
+.elma-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.elma-logo-circle {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.elma-logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.elma-logo-text {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.elma-logo-subtext {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.elma-tel {
+  font-size: 14px;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.elma-tagline {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 8px 0 0;
+}
+
+.elma-features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.elma-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.elma-feature-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elma-feature-text {
+  margin: 0;
+}
+
+.elma-feature-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0;
+}
+
+.elma-feature-desc {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* ---------- Right side (form) ---------- */
+.elma-right {
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elma-form-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.elma-form-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--elma-gray-900);
+  margin: 0 0 8px;
+}
+
+.elma-form-subtitle {
+  color: var(--elma-gray-500);
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+/* ---------- Role toggle ---------- */
+.elma-user-toggle {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.elma-toggle-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--elma-gray-100);
+  color: var(--elma-gray-500);
+}
+
+.elma-toggle-btn.is-active {
+  background-color: var(--elma-teal);
+  color: #fff;
+}
+
+/* ---------- Form ---------- */
+.elma-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.elma-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.elma-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--elma-gray-700);
+  margin-bottom: 8px;
+}
+
+.elma-input-container {
+  position: relative;
+}
+
+.elma-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--elma-gray-400);
+  pointer-events: none;
+}
+
+.elma-input {
+  width: 100%;
+  padding: 12px 44px 12px 44px;
+  border: 2px solid var(--elma-gray-200);
+  border-radius: 10px;
+  font-size: 16px; /* 16px prevents iOS auto-zoom on focus */
+  transition: all 0.3s;
+  outline: none;
+}
+
+.elma-input:focus {
+  border-color: var(--elma-teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.elma-eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--elma-gray-400);
+  display: flex;
+  align-items: center;
+}
+
+.elma-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.elma-remember-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--elma-gray-500);
+  font-size: 14px;
+}
+
+.elma-forgot-link {
+  color: var(--elma-teal);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.elma-forgot-link:hover {
+  text-decoration: underline;
+}
+
+.elma-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--elma-teal), var(--elma-teal-dark));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.elma-submit-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+
+.elma-submit-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Footer bits ---------- */
+.elma-switch-text {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--elma-gray-500);
+  font-size: 14px;
+}
+
+.elma-switch-link {
+  color: var(--elma-teal);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.elma-switch-link:hover {
+  text-decoration: underline;
+}
+
+.elma-demo-box {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: var(--elma-gray-50);
+  border-radius: 10px;
+  border: 1px solid var(--elma-gray-200);
+}
+
+.elma-demo-text {
+  font-size: 14px;
+  color: var(--elma-gray-500);
+  margin: 0 0 8px;
+}
+
+.elma-demo-strong {
+  color: var(--elma-gray-900);
+  font-weight: 600;
+}
+
+/* Keyboard focus visibility */
+.elma-toggle-btn:focus-visible,
+.elma-submit-btn:focus-visible,
+.elma-forgot-link:focus-visible,
+.elma-switch-link:focus-visible {
+  outline: 3px solid rgba(13, 148, 136, 0.5);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+/* Large desktops: cap width a bit wider on very large screens */
+@media (min-width: 1600px) {
+  .elma-card {
+    max-width: 1200px;
+  }
+}
+
+/* Tablet landscape / small laptops */
+@media (max-width: 1024px) {
+  .elma-left,
+  .elma-right {
+    padding: 36px 28px;
+  }
+
+  .elma-logo-text {
+    font-size: 22px;
+  }
+
+  .elma-logo-circle {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Tablet portrait & below: stack the card vertically */
+@media (max-width: 768px) {
+  .elma-container {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .elma-card {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .elma-left {
+    padding: 28px 24px;
+    text-align: left;
+  }
+
+  .elma-logo-section {
+    margin-bottom: 0;
+  }
+
+  /* Features section is decorative; hide it to keep the form near the top */
+  .elma-features {
+    display: none;
+  }
+
+  .elma-right {
+    padding: 28px 24px 32px;
+  }
+
+  .elma-form-subtitle {
+    margin-bottom: 24px;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .elma-container {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .elma-card {
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr;
+  }
+
+  .elma-left {
+    padding: 24px 20px;
+  }
+
+  .elma-logo-container {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .elma-logo-circle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .elma-logo-text {
+    font-size: 18px;
+  }
+
+  .elma-logo-subtext {
+    font-size: 12px;
+  }
+
+  .elma-tel {
+    font-size: 12px;
+  }
+
+  .elma-tagline {
+    font-size: 15px;
+  }
+
+  .elma-right {
+    padding: 24px 20px 32px;
+    align-items: flex-start;
+  }
+
+  .elma-form-title {
+    font-size: 20px;
+  }
+
+  .elma-form {
+    gap: 16px;
+  }
+
+  .elma-user-toggle {
+    gap: 8px;
+  }
+
+  .elma-toggle-btn {
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+
+  .elma-input {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  .elma-form-options {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .elma-left {
+    padding: 20px 16px;
+  }
+
+  .elma-right {
+    padding: 20px 16px 28px;
+  }
+
+  .elma-logo-text {
+    font-size: 16px;
+  }
+
+  .elma-toggle-btn {
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .elma-input-icon,
+  .elma-eye-icon {
+    left: 10px;
+  }
+
+  .elma-eye-icon {
+    left: auto;
+    right: 10px;
+  }
+
+  .elma-input {
+    padding-left: 38px;
+    padding-right: 38px;
+  }
+}
+
+/* Short landscape phones: keep content reachable */
+@media (max-height: 520px) and (orientation: landscape) {
+  .elma-container {
+    align-items: flex-start;
+  }
+
+  .elma-left {
+    padding: 20px 24px;
+  }
+
+  .elma-features {
+    display: none;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .elma-toggle-btn,
+  .elma-input,
+  .elma-submit-btn {
+    transition: none;
+  }
+}
